@@ -49,3 +49,12 @@ test('has a name input form', async () => {
   assert.match(html, /<form\s+action="\/"\s+method="GET"/);
   assert.match(html, /<input\s+type="text"\s+name="name"/);
 });
+
+test('shows a support-hours banner above the menu on the home page only', async () => {
+  const home = await (await fetch(`${base}/`)).text();
+  const text = 'Bienvenue — Support ouvert du lundi au vendredi, 9h–18h';
+  assert.match(home, new RegExp(`<div class="info-banner" role="note">${text}</div>`));
+  assert.ok(home.indexOf('info-banner" role') < home.indexOf('<nav>'));
+  const about = await (await fetch(`${base}/about`)).text();
+  assert.doesNotMatch(about, /<div class="info-banner"/);
+});

@@ -57,7 +57,7 @@ const HERO_IMAGE_SRC =
 </svg>`);
 
 /** Wraps page content in a consistent gold-and-black HTML shell. */
-function renderLayout({ title, bodyContent }) {
+function renderLayout({ title, bodyContent, banner = '' }) {
   return `<!doctype html>
 <html lang="fr">
   <head>
@@ -88,6 +88,15 @@ function renderLayout({ title, bodyContent }) {
         flex-direction: column;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         line-height: 1.6;
+      }
+      .info-banner {
+        background: rgba(212, 175, 55, 0.1);
+        border-bottom: 1px solid var(--gold-border);
+        color: var(--accent-color);
+        font-size: 0.85rem;
+        letter-spacing: 0.03em;
+        text-align: center;
+        padding: 0.45rem 1rem;
       }
       nav {
         position: relative;
@@ -586,6 +595,7 @@ function renderLayout({ title, bodyContent }) {
     </style>
   </head>
   <body id="top">
+    ${banner}
     <nav>
       <div class="logo">Mon Site</div>
       <div class="menu-toggle" onclick="document.querySelector('.menu-items').classList.toggle('show')">☰</div>
@@ -803,7 +813,9 @@ function homePage(name) {
         </div>
       </section>
   `;
-  return renderLayout({ title: 'Application de test', bodyContent });
+  const banner =
+    '<div class="info-banner" role="note">Bienvenue — Support ouvert du lundi au vendredi, 9h–18h</div>';
+  return renderLayout({ title: 'Application de test', bodyContent, banner });
 }
 
 /** Returns the services page HTML. */
