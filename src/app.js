@@ -640,7 +640,7 @@ function homePage(name) {
       <section class="hero-card">
         <img class="hero-image" src="${HERO_IMAGE_SRC}" alt="Illustration d'un PC haut de gamme or et noir" />
         <div class="premium-badge">Édition Privilège</div>
-        <h1>${escapeHtml(greeting(name))}</h1>
+        <h1>Bienvenue audit</h1>
         <p class="subtitle">Une expérience pensée sur mesure, alliant élégance, sobriété et excellence.</p>
         <form action="/" method="GET" style="margin-top: 2rem;">
           <input type="text" name="name" placeholder="Votre prénom" maxlength="${40}" style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--gold-border); background: #15151b; color: var(--text-color);" />
